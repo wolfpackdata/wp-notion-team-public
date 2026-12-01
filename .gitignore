@@ -1,0 +1,13 @@
+# Claude Code local (per-machine) settings
+.claude/settings.local.json
+
+# OS noise
+Thumbs.db
+.DS_Store
+
+# Scratch
+*.tmp
+scratch/
+
+# Codex review evidence packs (wp-github-sop topic 08) - never committed
+.code-review-runs/
