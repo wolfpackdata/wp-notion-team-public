@@ -9,13 +9,13 @@ icon: /icons/document_red.svg
 properties:
   Doc name: Wolfpack Notion SOP
   Category: ["Notion SOP"]
-sop_version: 1.3.0
+sop_version: 1.4.0
 ---
 
 <callout icon="🐺" color="gray_bg">
 	**The authoritative Wolfpack Notion SOP** — how pages get created, linked, iconed, statused, and attributed in this workspace. Written to be used two ways: **read by people**, and **loaded by an AI assistant as its standing instructions** (Notion Agent, Claude, or Codex).
 	**Where an assistant's own memory disagrees with this page, this page wins.** Where this page disagrees with the live workspace on *schema* — exact property names, option sets — the **workspace wins**; fix the page.
-	SOP **v1.3.0** · Mirror: `docs/notion-sop/published/wolfpack-notion-sop.md` in the `wp-notion-team` repo. **Edit there, publish here** — never hand-edit this page.
+	SOP **v1.4.0** · Mirror: `docs/notion-sop/published/wolfpack-notion-sop.md` in the `wp-notion-team` repo. **Edit there, publish here** — never hand-edit this page.
 </callout>
 # A — Identity and attribution
 **A1** Claude acts in Notion as its **own account, Main** (`main@wolfstrategyllc.com`) — never as Ryan. Everything Claude creates, edits, and comments carries Main. (Notion's own AI is the exception — see section I.)
@@ -171,4 +171,4 @@ An assistant uses comments **three** ways: **reactively**, replying to what Ryan
 	Because per-user instructions **can't be enforced**, don't rely on them alone: the workspace-wide enforcement surfaces are **templates, property descriptions, and violation views**, which bind every assistant and every human equally.
 </details>
 ---
-*Mirror: `docs/notion-sop/published/wolfpack-notion-sop.md` in `wolfpackdata/wp-notion-team-public` · SOP v1.3.0 · Page created 2026-07-14 by Main.*
+*Mirror: `docs/notion-sop/published/wolfpack-notion-sop.md` in `wolfpackdata/wp-notion-team-public` · SOP v1.4.0 · Page created 2026-07-14 by Main.*

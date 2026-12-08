@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-07
+
+Fifth round: a public-facing copy of this workbench, the PR template brought in line with the SOP's `Delivers:` line, and the private-repo phase 1 migration shipped and then withdrawn in the same round because the private-repo MCP server project was retired. The published Notion SOP's rules are unchanged; only its version string moves.
+
+### Added
+- **Public-facing copy of the repo** (`scripts/public-copy/`, `.github/workflows/`, runbook). A generator publishes a filtered, redacted, history-free snapshot of this repo to `wolfpackdata/wp-notion-team-public`, and a workflow re-runs it on every push to `develop`. (#89)
+
+### Changed
+- **PR template mirrors the `Delivers:` / `Refs` lines** (`.github/PULL_REQUEST_TEMPLATE.md`). Replaced with the canonical bytes from `wolfpackdata/wp-github-sop-public` after wp-github-sop#198: it shows `Delivers: #` beside `Refs #` and no longer says `fixed-on-develop` comes from the `Refs` lines. (#85)
+
+### Removed
+- **private-repo "preferred path" wording withdrawn** (six `notion-*` skills; `identity-and-attribution.md`; `task-status-lifecycle.md`). The round first named the private-repo MCP tools (`whoami`, `notion.create_task`, `notion.transition_task`) as the preferred path (#79), then reverted that change byte for byte (#87) once the private-repo project was retired. Net effect against v1.3.0: none. Manual steps remain the only path.
+
+**Minor bump (1.3.0 -> 1.4.0):** the #89 public-copy pipeline is a backward-compatible addition; nothing in the round is breaking. Confirmed by the Admin 2026-12-07.
+
 ## [1.3.0] - 2026-09-03
 
 Fourth SOP round, and the first to bring a second assistant onto the page: **Codex** (CLI + VS Code extension) validated against this SOP, the identity trap that comes with wiring it to Notion, and the ` [codex]` comment suffix that keeps Codex and Claude distinguishable *within* the single Main identity.
@@ -91,5 +106,8 @@ First promoted release of the Wolfpack Notion SOP skill set: five skills capture
 ### Deferred
 - Investigate Notion's official GitHub-connection properties for task linking. (#2)
 
+[1.4.0]: https://github.com/wolfpackdata/wp-notion-team-public/releases/tag/v1.4.0
+[1.3.0]: https://github.com/wolfpackdata/wp-notion-team-public/releases/tag/v1.3.0
+[1.2.0]: https://github.com/wolfpackdata/wp-notion-team-public/releases/tag/v1.2.0
 [1.1.0]: https://github.com/wolfpackdata/wp-notion-team-public/releases/tag/v1.1.0
 [1.0.1]: https://github.com/wolfpackdata/wp-notion-team-public/releases/tag/v1.0.1
