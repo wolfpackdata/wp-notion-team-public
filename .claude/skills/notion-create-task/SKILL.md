@@ -11,15 +11,11 @@ Create a new page in the **Wolfpack Tasks** database (data source `collection://
 
 Before this session's **first Notion write** (and again immediately before anything destructive), fetch the special id `self` and confirm the authenticated user is **Main** (`main@wolfstrategyllc.com`, id `39cd872b-594c-817a-8412-00023f0d7dc8`). **Any other identity is a hard stop** — do not write; tell Ry the connector is mis-authenticated (a re-auth while the browser is signed in as `ryan@` silently rebinds it to Ryan and looks like it succeeded). One check per session suffices; re-verify before destructive operations or whenever attribution looks wrong. Full SOP: `docs/notion-sop/identity-and-attribution.md` (published rule **A6**, issue #35).
 
-**Preferred path (private-repo):** when the `private-repo` MCP server is connected, its `whoami` tool may replace the raw `self` fetch (`notion.is_main` true = Main; anything else is the same hard stop); the raw `self` fetch stays the fallback, and the hook preflight is unchanged.
-
 ## Rule 1 — Always use the default "New task" template
 
 Every new task is created from the database's default template **"New task"** (template ID `372c70e5-c7b4-80aa-8ea9-deee9e904b9c`) unless Ry names a different task template explicitly. Never create a blank page in the database.
 
-**Preferred path: private-repo.** When the `private-repo` MCP server is connected (tool `notion.create_task` listed), call it instead of steps 1–3 below. You still resolve the links (Rule 4) and pass how: `project` / `product` each `{resolution: "stated" | "deduced", page_id}` or `{resolution: "placeholder", placeholder_name, match_attempted: true}`; plus `task_type` (inferred), and a `body` only with `body_requested_by_user: true` and a one-sentence `body_exit_comment` (Rule 8). The server applies the template, icon, status revert, and exit comment. **Report every `placeholders_created` entry to Ry in the same reply.** The manual steps stay the fallback **only** when the server is absent, or returns `IDENTITY_UNKNOWN` / `NOTION_UNAVAILABLE` **with no `details.page_id`** (nothing was written). If the error carries `details.page_id` / `completed_steps`, a page already exists: never re-create — finish the remaining steps on that `page_id` by hand (or retry with the same `idempotency_key`). Spec: `wolfpackdata/private-repo` `docs/spec/03-tools-identity-and-notion.md`.
-
-Fallback procedure with the Notion MCP tools:
+Procedure with the Notion MCP tools:
 
 1. Fetch the Wolfpack Tasks data source first — exact property names, Status options, expanded date/checkbox formats. The fetched state carries `default_page_template`; confirm it is the "New task" id above.
 2. Create the page in the Wolfpack Tasks data source with `notion-create-pages`, passing `template_id: "372c70e5-c7b4-80aa-8ea9-deee9e904b9c"` **together with** the page's properties. Passing the template id at create time is what applies the template's icon and default structure.
@@ -77,8 +73,6 @@ Tasks link GitHub work through two URL properties — `GitHub Issue` and `GitHub
 ### Rule 7 — Status lifecycle while working a task (not just creating it)
 
 Creating a task leaves `Status` = **Not started** (above). Once Claude actually *works* a task, it drives the status. Full SOP: `docs/notion-sop/task-status-lifecycle.md`.
-
-**Preferred path: private-repo.** When the `private-repo` server is connected, drive every transition below with `notion.transition_task`: `phase: "start"` with `in_play_reason` and `trigger` (`body_edit` / `comment` / `external_work`; `trigger_comment_posted: true` when your comment was the trigger), then `phase: "end"` with `intent` (`complete` / `pause`), a one-sentence `comment`, and optionally `on_gate_failure: "downgrade"`. The server posts the timestamped comments, runs the completion gate, the `Not started` revert, and the project cascade, and never sets `Done`; you still judge scope and write the comment text. The manual steps below stay the fallback.
 
 - **Only for a task already in play** — one Ry points you at, one tied to the branch/PR/issue you're working, or one you opened to work it. Never search Notion for a task to status, and never create one just to track work.
 - **Task-first for same-session work.** When Ry asks you to create a task *for work you're doing in the same session*, create the task **first**, not last: create at **Not started**, flip to **AI Processing** when the work begins, **AI Done** when it's finished — so the status tracks the work live. **Never backfill** by creating the finished-work task and stamping **AI Processing** → **AI Done** in one pass; that makes the status cosmetic. This is not the prohibition above — a task Ry *explicitly asks for* is exactly the one that should drive the status; the refinement is only *ordering* (make it first). Watch for cues like "make the task **and then** process this."

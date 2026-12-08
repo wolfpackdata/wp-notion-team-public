@@ -23,8 +23,6 @@ identity is a hard stop** — do not write; tell Ry the connector is mis-authent
 check per session suffices. Full SOP: `docs/notion-sop/identity-and-attribution.md`
 (published rule **A6**).
 
-**Preferred path (private-repo):** when the `private-repo` MCP server is connected, its `whoami` tool may replace the raw `self` fetch (`notion.is_main` true = Main; anything else is the same hard stop); the raw `self` fetch stays the fallback, and the hook preflight is unchanged.
-
 ## Rule 1 — The grain: one row = one artifact on one platform
 
 `Platform` is a **single-select**; `Post URL`, `Publish date`, and `Status` all describe

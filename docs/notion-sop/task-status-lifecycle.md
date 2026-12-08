@@ -22,18 +22,6 @@ Applies **only to a Notion task already in play** — one Ry points Claude at, o
 *that* an AI acted; the comment says *what it did*. A silent status flip is an incomplete
 transition. Full comment rules: `comments.md` → *Proactive — work-session comments*.
 
-**Preferred path: the `private-repo` MCP server.** When it is connected, Claude drives these
-transitions with its `notion.transition_task` tool rather than raw page updates:
-`phase: "start"` (with `in_play_reason` and `trigger` — `body_edit`, `comment`, or
-`external_work`; `trigger_comment_posted: true` when the trigger was a comment already posted),
-then `phase: "end"` (with `intent` — `complete` or `pause` — a one-sentence `comment`, and
-optionally `on_gate_failure: "downgrade"`, `inline_comment_left`, or `prior_status` for a
-session this server did not start). The server posts the timestamped comments, runs the
-completion gate, applies the `Not started` revert, never writes `Done`, and runs the project
-cascade below; Claude still decides scope and writes the comment text. The rules in this doc
-are unchanged, and the manual steps remain the fallback when the server is absent. Spec:
-`wolfpackdata/private-repo` `docs/spec/03-tools-identity-and-notion.md`.
-
 1. **Start of work → `AI Processing`.** Set `Status` = **AI Processing** the moment you begin working an **existing** task — proactively, standing authorization. Work begins at whichever comes **first**:
    - you **edit the task's body**, or **post or reply to a comment** on it, **or**
    - you go **off doing the task's work** — writing code, interacting with GitHub, producing files.

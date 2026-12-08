@@ -98,10 +98,6 @@ preflight** (published rule **A6**, carried in every write skill):
   is bound to and point at the re-auth hazard above — the fix is his (reconnect in an
   incognito window), not something to work around.
 - Notion AI is exempt: it always acts as the signed-in person by design (published **I1**).
-- **Preferred path:** when the `private-repo` MCP server is connected, its `whoami` tool may
-  replace the raw `self` fetch (`notion.is_main` true means Main; anything else is the same
-  hard stop). The raw `self` fetch remains the fallback, and the hook preflight is unchanged.
-  Spec: `wolfpackdata/private-repo` `docs/spec/02-identity-model.md`.
 
 ## The attribution properties
 

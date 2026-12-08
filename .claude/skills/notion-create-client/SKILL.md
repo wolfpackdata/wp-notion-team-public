@@ -11,8 +11,6 @@ Create a new page in the **Wolfpack Clients** database (data source `collection:
 
 Before this session's **first Notion write** (and again immediately before anything destructive), fetch the special id `self` and confirm the authenticated user is **Main** (`main@wolfstrategyllc.com`, id `39cd872b-594c-817a-8412-00023f0d7dc8`). **Any other identity is a hard stop** — do not write; tell Ry the connector is mis-authenticated (a re-auth while the browser is signed in as `ryan@` silently rebinds it to Ryan and looks like it succeeded). One check per session suffices; re-verify before destructive operations or whenever attribution looks wrong. Full SOP: `docs/notion-sop/identity-and-attribution.md` (published rule **A6**, issue #35).
 
-**Preferred path (private-repo):** when the `private-repo` MCP server is connected, its `whoami` tool may replace the raw `self` fetch (`notion.is_main` true = Main; anything else is the same hard stop); the raw `self` fetch stays the fallback, and the hook preflight is unchanged.
-
 ## Rule 0 — Only with Ry's permission
 
 **Never create a new Client without Ry's permission.** The only exception: Ry explicitly says "make a new client" (or equivalent) in the prompt. If another workflow (e.g. creating a task or project) surfaces a client that doesn't exist yet, ask Ry first — presenting a best guess from the existing clients before proposing a new one. Full interlinking SOP: `docs/notion-sop/interlinking.md`.
