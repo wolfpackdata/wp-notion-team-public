@@ -235,13 +235,17 @@ carry a time of day, so a live date-mention won't do the job).
 > ```powershell
 > # Windows (PowerShell)
 > $pt = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([datetime]::UtcNow, 'Pacific Standard Time')
-> $pt.ToString('yyyy-MM-dd h:mm tt') + ' PT'   # → 2026-07-14 11:45 AM PT
+> $pt.ToString('yyyy-MM-dd h:mm tt', [cultureinfo]::InvariantCulture) + ' PT'   # → 2026-07-14 11:45 AM PT
 > ```
 >
 > ```bash
 > # macOS / Linux
-> TZ=America/Los_Angeles date '+%Y-%m-%d %-I:%M %p PT'   # → 2026-07-14 11:45 AM PT
+> LC_ALL=C TZ=America/Los_Angeles date '+%Y-%m-%d %-I:%M %p PT'   # → 2026-07-14 11:45 AM PT
 > ```
+>
+> Both pin the locale (`InvariantCulture`, `LC_ALL=C`) on purpose: without it the AM/PM marker
+> — and on some cultures the calendar itself — follows the machine's locale (a ja-JP box prints
+> `午後` instead of `PM`), which breaks the fixed format.
 >
 > Use the command for the platform you are on. On Windows that is the PowerShell one even from
 > Git Bash: Git Bash's `date` has no IANA zone data, so `TZ=America/Los_Angeles` silently falls
