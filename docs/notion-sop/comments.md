@@ -226,13 +226,30 @@ Format: **`2026-07-14 3:42 PM PT`** — local date, 12-hour clock, zone abbrevia
 **plain text** at the head of the comment (Notion's `<mention-date>` is date-only and can't
 carry a time of day, so a live date-mention won't do the job).
 
-> ⚠️ **The dev machine's clock runs UTC — Ry is on Pacific.** Reading `date` off the box and
-> pasting it into a comment stamps it up to **7 hours in the future**. Convert:
+> ⚠️ **The stamp is Pacific time — never assume the machine's clock is.** Ry is on Pacific; the
+> box Claude runs on may not be (a cloud container typically runs UTC, and a local box's zone
+> can change without anything in this repo noticing). A clock is a **per-machine fact**: don't
+> trust a claim about it written down here or anywhere else — **measure it**. Derive the stamp
+> from real UTC, converted to Pacific, so the box's own zone setting can't skew it:
 >
 > ```powershell
+> # Windows (PowerShell)
 > $pt = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([datetime]::UtcNow, 'Pacific Standard Time')
 > $pt.ToString('yyyy-MM-dd h:mm tt') + ' PT'   # → 2026-07-14 11:45 AM PT
 > ```
+>
+> ```bash
+> # macOS / Linux
+> TZ=America/Los_Angeles date '+%Y-%m-%d %-I:%M %p PT'   # → 2026-07-14 11:45 AM PT
+> ```
+>
+> Use the command for the platform you are on. On Windows that is the PowerShell one even from
+> Git Bash: Git Bash's `date` has no IANA zone data, so `TZ=America/Los_Angeles` silently falls
+> back to UTC and prints a time 7–8 hours ahead.
+>
+> Comparing either against the box's plain `date` / `Get-Date` shows its offset from Pacific —
+> zero on a box already set to Pacific, up to 8 hours on one set to UTC. Use the converted
+> value either way.
 >
 > Always **PT** — not `PST`/`PDT`. Don't make daylight-saving a thing Claude has to get right.
 
